@@ -42,12 +42,12 @@ def get_product_data(barcode: str = Query(..., description="Штрих-код т
         try:
             dish = json_data['props']['pageProps']['dishes']['dishes'][0]
             return {
-                "product_name": dish.get("name"),
-                "calories": int(dish.get("caloric", 0)),
-                "protein": float(dish.get("protein", 0)),
-                "fat": float(dish.get("fat", 0)),
-                "carbs": float(dish.get("carbon", 0)),  # В JSON поле называется 'carbon'
-                "barcode": barcode
+                "product_name": str(dish.get("name", "Неизвестно")),
+                "calories": str(dish.get("caloric", "0")),
+                "protein": str(dish.get("protein", "0")),
+                "fat": str(dish.get("fat", "0")),
+                "carbs": str(dish.get("carbon", "0")),
+                "barcode": str(barcode)
             }
         except (KeyError, IndexError):
             return {"error": "Информация о товаре отсутствует в базе"}
